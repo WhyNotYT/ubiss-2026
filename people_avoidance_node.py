@@ -145,22 +145,22 @@ class PeopleAvoidanceNode(Node):
         print(tracks)
 
         # ── Stage 3: avoidance control ────────────────────────────────────────
-        # # cmd = compute_velocity(
-        # #     tracks,
-        # #     robot_x=self._robot_x,
-        # #     robot_y=self._robot_y,
-        # #     robot_theta=self._robot_theta,
-        # #     max_linear_speed=p["max_linear_speed"],
-        # #     max_angular_speed=p["max_angular_speed"],
-        # #     obstacle_radius_scale=p["obstacle_radius_scale"],
-        # # )
+        cmd = compute_velocity(
+            tracks,
+            robot_x=self._robot_x,
+            robot_y=self._robot_y,
+            robot_theta=self._robot_theta,
+            max_linear_speed=p["max_linear_speed"],
+            max_angular_speed=p["max_angular_speed"],
+            obstacle_radius_scale=p["obstacle_radius_scale"],
+        )
 
-        # # self._cmd_pub.publish(cmd)
+        self._cmd_pub.publish(cmd)
 
-        # self.get_logger().debug(
-        #     f"{len(measurements)} detections  {len(tracks)} tracks  "
-        #     f"→  v={cmd.linear.x:.2f} m/s  ω={cmd.angular.z:.2f} rad/s"
-        # )
+        self.get_logger().debug(
+            f"{len(measurements)} detections  {len(tracks)} tracks  "
+            f"→  v={cmd.linear.x:.2f} m/s  ω={cmd.angular.z:.2f} rad/s"
+        )
 
     # ── Helper ────────────────────────────────────────────────────────────────
 

@@ -163,6 +163,6 @@ def compute_velocity(
         v = max_linear_speed
         omega = 0.0
 
-    cmd.linear.x = float(np.clip(v, 0.0, max_linear_speed))
+    cmd.linear.x = float(np.clip(v, 0.0, 0))
     cmd.angular.z = float(np.clip(omega, -max_angular_speed, max_angular_speed))
     return cmd
